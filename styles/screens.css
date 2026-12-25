@@ -1,0 +1,223 @@
+/* Screen layouts and screen-specific presentation */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  padding: 30px 14px 86px;
+}
+
+.screen.on {
+  display: flex;
+}
+
+.screen > * {
+  flex-shrink: 0;
+}
+
+/* Bottom navigation */
+
+nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  justify-content: space-around;
+  padding: 10px 0 14px;
+  background: #080b16;
+  z-index: 10;
+  border-top: 1px solid var(--line);
+}
+
+nav.on {
+  display: flex;
+}
+
+nav button {
+  background: none;
+  border: 0;
+  color: var(--mut);
+  font: 600 12px 'Saira', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+nav button i {
+  font-style: normal;
+  font-size: 21px;
+}
+
+nav button.a {
+  color: var(--blue);
+}
+
+/* Scrollable list screens */
+
+#cars,
+#biomes,
+#tasks,
+#frens,
+#market {
+  background: linear-gradient(#0b1030, #12081c);
+  overflow-y: auto;
+  padding-bottom: 100px;
+}
+
+#cars .ttl,
+#biomes .ttl,
+#market .ttl {
+  margin: 10px 0 14px;
+}
+
+#tlist {
+  margin-top: 14px;
+}
+
+/* Garage */
+
+#garage {
+  pointer-events: none;
+}
+
+#garage button,
+#garage .gcards {
+  pointer-events: auto;
+}
+
+/* In-race HUD */
+
+#hud {
+  padding: 60px 14px 30px;
+  pointer-events: none;
+}
+
+#hud .big {
+  font: italic 800 50px/1 'Saira Extra Condensed', sans-serif;
+  text-transform: uppercase;
+}
+
+#hud .mid {
+  font: italic 800 26px 'Saira Extra Condensed', sans-serif;
+}
+
+.ctl {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 22px;
+  height: 112px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.dpad {
+  display: flex;
+  width: 170px;
+  height: 100px;
+  border-radius: 16px;
+  background: rgba(5, 7, 12, .92);
+  border: 1px solid var(--line);
+}
+
+.dpad button {
+  flex: 1;
+  background: none;
+  border: 0;
+  color: var(--mut);
+  font-size: 26px;
+  touch-action: none;
+  border-radius: 16px;
+}
+
+.dpad .i {
+  width: 32px;
+  height: 32px;
+}
+
+.dpad button.d,
+.pd.d {
+  background: rgba(93, 183, 255, .25);
+}
+
+.pedals {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.pd {
+  border: 0;
+  touch-action: none;
+  border-radius: 12px;
+  background: #383d48;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 56px;
+  height: 80px;
+}
+
+.pd.g {
+  height: 108px;
+  width: 68px;
+  background: #2a2f38;
+}
+
+.pd span {
+  height: 13px;
+  border-radius: 4px;
+  background: #59606d;
+}
+
+.pd.g span {
+  background: #3ad03a;
+}
+
+/* Result screen */
+
+#result {
+  background: rgba(4, 6, 14, .88);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding-bottom: 20px;
+}
+
+#result .ttl {
+  font-size: 64px;
+}
+
+#result .n {
+  font: italic 800 70px 'Saira Extra Condensed', sans-serif;
+  color: var(--yellow);
+}
+
+#result .cta {
+  max-width: 300px;
+}
+
+#result .cta.alt {
+  background: #1b2340;
+  color: #fff;
+  box-shadow: 0 4px 0 #0d1226;
+}
+
+/* Upgrade screen */
+
+#upgrade {
+  pointer-events: none;
+  padding: 0;
+}
+
+#ubk {
+  top: 14px;
+}

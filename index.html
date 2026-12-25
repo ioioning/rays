@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Drifterz</title>
+<meta name="claude:search" content="Мобильная 3D-игра про дрифт в стиле Telegram-игры Drifterz. Выбираешь машину в гараже, жмёшь Start Drift и дрифтуешь по петле с бонусными зонами, пока не кончится таймер. Тёмный интерфейс с жёлтыми курсивными заголовками, похоже на аркадные гоночные игры.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/modals.css">
+<link rel="stylesheet" href="styles/screens.css">
+</head>
+<body>
+<div id="app">
+  <div id="gbg"></div>
+  <canvas id="gl"></canvas>
+  <div id="toast"></div>
+
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-frens" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 14c3 0 5.5 1.8 5.5 5"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4v2h6V4M9 11h6M9 15h6"/></symbol>
+<symbol id="i-race" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol>
+<symbol id="i-garage" viewBox="0 0 24 24"><path d="M3 15l2-5h14l2 5v4H3zM3 15h18"/><circle cx="7.5" cy="17" r="1"/><circle cx="16.5" cy="17" r="1"/></symbol>
+<symbol id="i-market" viewBox="0 0 24 24"><path d="M3 4h3l2.5 11h9L20 8H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+<symbol id="i-pump" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M15 9h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V9l-3-3M7 8h6"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L3.5 17.5a2 2 0 0 0 3 3l6-6a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3H15"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5L11 20l3-4 5 4z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/><path d="M11 8l-4 7M13 8l4 7M8 17h8"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2 4 2 4H5"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</defs></svg>
+
+  <section id="race" class="screen on">
+    <div class="row">
+      <div class="ttl">Race</div>
+      <div class="ttl yel" id="p1">0 DT</div>
+    </div>
+    <button class="gear" id="gear" aria-label="Фон гаража"><svg class="i"><use href="#i-gear"/></svg></button>
+    <div class="sp"></div>
+    <div class="nft">
+      <svg class="i"><use href="#i-bolt"/></svg>
+      NFT - Coming soon!
+      <svg class="i"><use href="#i-r"/></svg>
+    </div>
+    <div class="riv">
+      <div class="rtop">
+        <svg class="rdeco" viewBox="0 0 360 28" preserveAspectRatio="xMidYMid slice">
+          <use href="#i-trophy" x="10" y="5" width="18" height="18"/>
+          <use href="#i-coin" x="48" y="5" width="18" height="18"/>
+          <use href="#i-star" x="86" y="5" width="18" height="18"/>
+          <use href="#i-flag" x="122" y="5" width="18" height="18"/>
+          <use href="#i-flag" x="222" y="5" width="18" height="18"/>
+          <use href="#i-star" x="258" y="5" width="18" height="18"/>
+          <use href="#i-coin" x="296" y="5" width="18" height="18"/>
+          <use href="#i-trophy" x="334" y="5" width="18" height="18"/>
+        </svg>
+        <span>10 000 USDT</span>
+      </div>
+      <div class="rbody">
+        <svg class="rpic" viewBox="0 0 96 76">
+          <defs>
+            <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff7a3c"/>
+              <stop offset=".55" stop-color="#7a2bd6"/>
+              <stop offset="1" stop-color="#1a0f33"/>
+            </linearGradient>
+          </defs>
+          <rect width="96" height="76" fill="url(#rg)"/>
+          <circle cx="68" cy="26" r="11" fill="#ffd36b"/>
+          <path d="M0 50l30-8h36l30 8v26H0z" fill="#1a1530"/>
+          <path d="M40 76l6-26h4l6 26z" fill="#ffd23d" opacity=".8"/>
+          <path d="M14 64l4-6h18l5 6v5H14z" fill="#5db7ff"/>
+          <path d="M52 62l4-6h20l5 6v5H52z" fill="#ff4a4a"/>
+          <circle cx="21" cy="69" r="3" fill="#0b0b12"/>
+          <circle cx="35" cy="69" r="3" fill="#0b0b12"/>
+          <circle cx="60" cy="67" r="3" fill="#0b0b12"/>
+          <circle cx="74" cy="67" r="3" fill="#0b0b12"/>
+        </svg>
+        <div class="rtx">
+          <b>The Rivals is <span class="yel">coming soon!</span></b>
+          <small>Get ready for thrilling matches!</small>
+        </div>
+        <button class="sq" data-t="The Rivals is coming soon">→</button>
+      </div>
+    </div>
+    <div class="fuel">
+      <span class="ic"><svg class="i"><use href="#i-pump"/></svg></span>
+      <p><b>Заправь бак!</b>Топливо для заезда<br>Сейчас: <span id="fu">29</span>/10</p>
+      <button class="sq" id="claim">Claim</button>
+    </div>
+    <button class="cta" id="start">Start drift</button>
+  </section>
+
+  <section id="garage" class="screen">
+    <div class="row">
+      <div class="ttl">Garage</div>
+      <div class="ttl yel" id="p2">0 DT</div>
+    </div>
+    <div class="row">
+      <div class="sub" id="gname"></div>
+      <div class="sub">Class · <span class="yel" id="gcls">C</span></div>
+    </div>
+    <div class="sp"></div>
+    <div class="hintg">Крути машину пальцем</div>
+    <div class="gcards">
+      <button class="gc" data-go="cars"><img id="gimg" alt=""><span id="gx">Cars</span></button>
+      <button class="gc" data-go="upgrade"><div><svg class="i"><use href="#i-wrench"/></svg></div>Upgrade</button>
+      <button class="gc" data-go="biomes"><span id="bprev"></span>Biomes</button>
+    </div>
+  </section>
+
+  <section id="cars" class="screen">
+    <div class="ttl">Cars</div>
+    <div id="carlist"></div>
+  </section>
+
+  <section id="frens" class="screen">
+    <div class="ttl">Frens</div>
+    <div class="tabs" id="ftabs">
+      <button class="a" data-ft="my">My frens</button>
+      <button data-ft="lb">Leaderboard</button>
+    </div>
+    <div id="ftab"></div>
+  </section>
+
+  <section id="tasks" class="screen">
+    <div class="row">
+      <div class="ttl">Tasks</div>
+      <div class="ttl yel" id="tcount">0</div>
+    </div>
+    <div id="tlist"></div>
+  </section>
+
+  <section id="market" class="screen">
+    <div class="row">
+      <div class="ttl" id="mt">Cars</div>
+      <div class="ttl yel" id="p3">0 DT</div>
+    </div>
+    <div class="tabs" id="mtabs">
+      <button class="a" data-mt="cars">Cars</button>
+      <button data-mt="fuel">Fuel</button>
+    </div>
+    <div class="meta" id="mstars">
+      <span>Stars: <b class="yel" id="sb">0</b></span>
+      <button class="btn" id="topbtn">Top up</button>
+    </div>
+    <div id="mlist"></div>
+  </section>
+
+  <section id="biomes" class="screen">
+    <div class="ttl">Biomes</div>
+    <div id="biolist"></div>
+  </section>
+
+  <section id="upgrade" class="screen">
+    <button class="xbtn" id="ubk" aria-label="Назад"><svg class="i"><use href="#i-l"/></svg></button>
+    <div class="ubn" id="ubanner">
+      <div class="ubi"><svg class="i"><use href="#i-wrench"/></svg></div>
+      <div><b>Success</b><small>The car has been upgraded</small></div>
+      <span class="ubc" id="ubc">-0 DT</span>
+    </div>
+    <div class="usheet">
+      <div class="ucls"><svg class="i"><use href="#i-crown"/></svg>Class · <span id="ucls" class="yel">C</span><b id="uname"></b></div>
+      <h3>Upgrade your car to next level</h3>
+      <small class="d">Upgrade your car to win!</small>
+      <div class="lvbar" id="lvbar"></div>
+      <button class="ubtn" id="ulvl"></button>
+      <button class="ubtn fill" id="ulvs"></button>
+      <h3>Car Improvements</h3>
+      <small class="d">Upgrade your stats to win! A stat cannot be higher than the car level.</small>
+      <div id="ustats"></div>
+      <p class="udesc">You can invest in upgrading your vehicles to increase their performance and unlock additional abilities. Upgrades may require in-game resources such as DT or Stars, and each upgrade improves certain aspects of the vehicle.</p>
+      <h3>Tips</h3>
+      <ol class="tips">
+        <li>Opt for cars with higher PTS multipliers if you are aiming to maximize your points in races.</li>
+        <li>Regularly check your boosts and activate them to maximize benefits.</li>
+        <li>Experiment with different cars and biomes to find your optimal gameplay setup.</li>
+        <li>Visit the Market frequently to check for new cars, boosts, or biomes. Limited-time offers can enhance your collection significantly.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="hud" class="screen">
+    <button class="xbtn" id="quit" aria-label="Выход"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="row">
+      <div class="big">Speed</div>
+      <div class="big yel" id="spd">0 km/h</div>
+    </div>
+    <div class="row">
+      <div class="mid yel">PTS <span id="sc">0.00</span></div>
+      <div class="mid">Timer <span class="yel" id="tm">00:30</span></div>
+    </div>
+    <div id="pop"></div>
+    <div class="ctl">
+      <div class="dpad">
+        <button id="bl"><svg class="i"><use href="#i-l"/></svg></button>
+        <button id="br"><svg class="i"><use href="#i-r"/></svg></button>
+      </div>
+      <div class="pedals">
+        <button class="pd" id="bb"><span></span><span></span><span></span></button>
+        <button class="pd g" id="bg"><span></span><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="screen">
+    <div class="ttl">Время вышло</div>
+    <div class="n" id="rs">0</div>
+    <div id="rk" class="sub"></div>
+    <div id="rw" class="sub yel"></div>
+    <button class="cta" id="again">Ещё заезд</button>
+    <button class="cta alt" data-go="race">В меню</button>
+  </section>
+
+  <div id="confirm" class="modal">
+    <div class="box">
+      <b>Выйти из игры?</b>
+      <p>Заезд будет прерван, очки и топливо не вернутся.</p>
+      <div class="r">
+        <button class="cta alt" id="no">Остаться</button>
+        <button class="cta" id="yes">Выйти</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gar" class="modal">
+    <div class="box">
+      <b>Фон гаража</b>
+      <div class="gg" id="gg"></div>
+      <button class="cta alt" id="gclose">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="top" class="modal">
+    <div class="box">
+      <b>Пополнить Stars</b>
+      <p>Баланс: <span id="tb" class="yel"></span></p>
+      <div class="tp" id="tpacks"></div>
+      <button class="cta alt" id="tclose">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="fsel" class="modal">
+    <div class="box">
+      <b id="fst"></b>
+      <p>Выбери способ оплаты</p>
+      <div class="r">
+        <button class="cta" id="fdt"></button>
+        <button class="cta alt" id="fstar"></button>
+      </div>
+      <button class="cta alt" id="fcancel">Отмена</button>
+    </div>
+  </div>
+
+  <div id="pay" class="modal">
+    <div class="box">
+      <b id="pt"></b>
+      <p id="pp"></p>
+      <div class="r">
+        <button class="cta alt" id="pn">Отмена</button>
+        <button class="cta" id="py">Оплатить</button>
+      </div>
+    </div>
+  </div>
+
+  <nav id="nav" class="on">
+    <button data-go="frens"><i><svg class="i"><use href="#i-frens"/></svg></i>Frens</button>
+    <button data-go="tasks"><i><svg class="i"><use href="#i-tasks"/></svg></i>Tasks</button>
+    <button data-go="race" id="n-race"><i><svg class="i"><use href="#i-race"/></svg></i>Race</button>
+    <button data-go="garage" id="n-garage"><i><svg class="i"><use href="#i-garage"/></svg></i>Garage</button>
+    <button data-go="market"><i><svg class="i"><use href="#i-market"/></svg></i>Market</button>
+  </nav>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
